@@ -24,11 +24,4 @@
 ### Slide 3: Where `collections.deque` Fits in Python's Data Model
 In Python, you can use a standard `list` as a stack (`append()` and `pop()`), **but Python's official documentation recommends `collections.deque` ("double-ended queue")** for dedicated stack and queue operations. Unlike a Python `list` (which is a dynamic contiguous array that occasionally triggers $O(n)$ memory reallocations when growing), `collections.deque` is implemented in C as a **doubly-linked list of fixed-size memory blocks**, guaranteeing strict $O(1)$ pushes and pops from either end.
 
-```text
-object
- └── collections.abc.Iterable
-      └── collections.abc.Reversible
-           └── collections.abc.Collection
-                └── collections.abc.Sequence
-                     └── collections.abc.MutableSequence
-                          └── collections.deque   <-- OUR STRUCTURE (C-backed doubly-linked block queue)
+
