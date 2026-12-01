@@ -2,7 +2,7 @@
 # Stack Data Structure (`collections.deque`): Maze Backtracking Explorer in Python
 
 **Project Goal:**
-> "We are using a Python `collections.deque` as a Stack** so the user can **backtrack step-by-step out of dead ends while exploring a maze."
+> "We are using a Python `collections.deque` as a Stack so the user can backtrack step-by-step out of dead ends while exploring a maze."
 
 ---
 
