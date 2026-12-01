@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Introduction Slides
+## 1. Introduction
 
 ### Slide 1: How a Stack Organizes Data & What Problem It Solves
 * **Data Organization:** A stack is a linear data structure that enforces **LIFO (Last-In, First-Out)** ordering. Elements are added (`append`), inspected (`stack[-1]`), and removed (`pop`) exclusively from one end called the **top**.
