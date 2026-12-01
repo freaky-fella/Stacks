@@ -30,8 +30,6 @@ Stacks power everyday features you use constantly by keeping track of actions in
 
 * **Web Browsers (Chrome, Safari, Edge — The "Back" Button):** Every link you click pushes (`append`) the new URL onto your tab's navigation stack. Clicking **Back** pops (`pop`) the current page off the top and returns you to the exact previous page.
 * **Google Docs, Microsoft Word & VS Code (`Ctrl+Z` / `Cmd+Z` Undo):** Every keystroke, deletion, or formatting edit is pushed onto an Undo Stack. Pressing Undo pops the most recent change and reverses it.
-* **Instagram, TikTok & Mobile App Navigation:** Tapping from your Feed → a Profile → a Post → Comments pushes each view onto the mobile OS **Navigation Back Stack**. Swiping back pops one screen layer at a time until you return to your feed.
-* **Python's Own `traceback` Error Reports:** Whenever a Python script crashes, the interpreter unwinds the **CPython Call Stack** from bottom (the initial function call) to top (the exact line that raised the exception).
 
 ---
 
