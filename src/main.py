@@ -68,3 +68,35 @@ class DocumentEditor:
     def clear_all_history(self):
         self._undo_stack.clear()
         self._redo_stack.clear()
+
+
+
+# ==========================================
+
+if __name__ == "__main__":
+    editor = DocumentEditor()
+    editor.load_sample_data()
+
+    print("=== Initial state (100 Records Loaded) ===")
+    print("Current:", editor.current_state)
+    print("Top of Undo Stack (Peek):", editor.peek_undo())
+
+    # Interaction 1: User hits Undo twice
+    print("\n=== Interaction 1: User clicks undo twice ===")
+    editor.undo()
+    print("After 1st Undo -> Current:", editor.current_state)
+    editor.undo()
+    print("After 2nd Undo -> Current:", editor.current_state)
+    print("Top of Undo Stack now:", editor.peek_undo())
+
+    # Interaction 2: User makes a new edit (branches timeline & clears redo stack)
+    print("\n=== Interaction 2: User types new edit (branching) ===")
+    editor.apply_edit("Final conclusion paragraph.", "Typed Conclusion")
+    print("After New Edit -> Current:", editor.current_state)
+    print("Top of Undo Stack now:", editor.peek_undo())
+
+    # Attempt Redo to prove the redo stack was cleared
+    try:
+        editor.redo()
+    except IndexError as e:
+        print("Redo attempt result:", e)
