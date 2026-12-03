@@ -40,3 +40,19 @@ Stacks power everyday features you use constantly by keeping track of actions in
 
 ---
 
+
+### Stack Method & Operation Inventory
+
+| Method or operation | What it does | Where it appears in our code, if used |
+| :--- | :--- | :--- |
+| **`push` (`list.append()`)** — *Adding / Inserting* | Adds a new element onto the **top** of the stack in $O(1)$ constant time. | Used in `apply_edit()` (`self._undo_stack.append(...)`), `undo()` (`self._redo_stack.append(...)`), and `redo()` (`self._undo_stack.append(...)`). |
+| **`pop` (`list.pop()`)** — *Removing* | Removes and returns the element at the **top** of the stack in $O(1)$ constant time. | Used in `undo()` (`self._undo_stack.pop()`) and `redo()` (`self._redo_stack.pop()`). |
+| **`peek` / `top` (`stack[-1]`)** — *Access* | Returns the element at the **top** of the stack without removing or modifying it ($O(1)$). | Used in `peek_undo()` (`return self._undo_stack[-1]`). |
+| **`isEmpty` (`len(stack) == 0`)** — *Empty-State Check* | Checks whether the stack has zero elements so the program avoids crashing on `pop` or `peek`. | Used in `is_undo_empty()` (called by `peek_undo()` and `undo()`) and `if not self._redo_stack:` in `redo()`. |
+| **`size` (`len(stack)`)** — *Access* | Returns the total count of elements currently stored in the stack ($O(1)$). | Used in `apply_edit()` (`if len(self._undo_stack) >= self._max_history:`) and `is_undo_empty()`. |
+| **Traversal (`reversed(stack)`)** — *Traversal* | Walks through every element in the stack from top (most recent) to bottom (oldest) without popping items. | Used in `find_revision_by_keyword()` (`for snapshot in reversed(self._undo_stack):`). |
+| **Search (`in` / linear scan)** — *Searching* | Scans elements one by one from top to bottom in $O(n)$ time to locate a matching keyword or item. | Used in `find_revision_by_keyword()` (`if keyword.lower() in snapshot.content.lower():`). |
+| **`clear` (`list.clear()`)** — *Clearing* | Removes all elements from the stack at once, resetting it back to an empty state. | Used in `apply_edit()` (`self._redo_stack.clear()`) and `clear_all_history()`. |
+| **Bottom Removal (`list.pop(0)`)** — *Removing (Non-Standard)* | Removes the oldest element from the **bottom** of the stack when capacity is hit ($O(n)$). *(Pure stacks only remove from the top.)* | Used in `apply_edit()` (`self._undo_stack.pop(0)`) to enforce `max_history`. |
+| **In-Place Update (`stack[i] = val`)** — *Updating* | Overwrites an element directly at a middle index. *(Standard stacks forbid middle updates to preserve LIFO integrity.)* | **Not used** — our code never mutates snapshots in place; edits always push a new `EditSnapshot`. |
+| **Middle Insert (`list.insert(i, val)`)** — *Inserting* | Inserts an element into the middle of the structure. *(Standard stacks only insert at the top.)* | **Not used** — all insertions go strictly to the top via `.append()`. |
