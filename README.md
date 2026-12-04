@@ -1,4 +1,4 @@
-# Stacks
+# Stacks - Slides https://docs.google.com/presentation/d/1MfsLDa3i72IpL9Hl5eZQZl0njWq_QV5n-eOMHYY090c/edit?slide=id.p1#slide=id.p1
 # Stack Data Structure (`collections.deque`): Maze Backtracking Explorer in Python
 
 **Project Goal:**
