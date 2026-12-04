@@ -1,5 +1,5 @@
 | Timestamp | Stack Operation | Grid Coordinate | Maze Event |
-| :--- | :--- | :--- | :--- |
+| :---      | :---    | :--- | :--- |
 | 2026-12-01 10:00:00 | PUSH | (0, 0) | Entered maze at START gate; pushed initial coordinate |
 | 2026-12-01 10:00:02 | PUSH | (0, 1) | Moved EAST into open corridor |
 | 2026-12-01 10:00:04 | PUSH | (0, 2) | Moved EAST; junction detected (paths: EAST, SOUTH) |
